@@ -1,0 +1,53 @@
+# dsh-mcp-oauth — OAuth 2.0 for OAuth-protected MCP servers.
+#
+# Each entry in `servers` describes one MCP server that guards its endpoint
+# with OAuth 2.0. For every server this plugin:
+#   1. discovers the authorization server (protected-resource metadata, RFC 9728),
+#   2. registers a dynamic OAuth client when no `clientId` is given (RFC 7591),
+#   3. runs an authorization-code + PKCE (S256) sign-in through the user's browser,
+#   4. stores the access token under the credential ref in `tokenRef` (the name a
+#      dsh-mcp-client row references as ${credential:<tokenRef>}), and the refresh
+#      token + metadata in a credential grant record,
+#   5. refreshes the access token before it expires.
+#
+# The matching dsh-mcp-client row (added separately, e.g. under the mcp-manager's
+# `servers` or as its own row) must enable template expansion and reference the token:
+#
+#   - id: mcp-example
+#     name: '@deepseek-ai/dsh-mcp-client'
+#     config:
+#       serverName: example
+#       transport: streamable-http
+#       url: https://mcp.example.com/mcp
+#       expandTemplates: true
+#       headers:
+#         Authorization: 'Bearer ${credential:MCP_OAUTH_EXAMPLE_TOKEN}'
+#
+# Sign in by asking the assistant to run the `mcp_oauth` tool with action "signin"
+# for the server name; it returns a browser URL to open.
+- insert:
+    - id: mcp-oauth
+      name: '@local/dsh-mcp-oauth'
+      config:
+        # Refresh this many milliseconds before the access token expires.
+        refreshLeadMs: 60000
+        # Give up on a sign-in attempt after this many milliseconds.
+        attemptTimeoutMs: 300000
+        servers:
+          - name: example
+            url: https://mcp.example.com/mcp
+            # Read-only scopes by default; add write scopes only if you want the
+            # assistant to prepare payments / money requests / investment orders.
+            scopes:
+  - read
+  - write
+              - transaction-documents:read
+              - financing:read
+              - insurance:read
+              - split:read
+            # Credential ref the dsh-mcp-client row references for the bearer token.
+            tokenRef: MCP_OAUTH_EXAMPLE_TOKEN
+            # The OAuth redirect origin. Defaults to the advertised public URL, falling
+            # back to the webserver's own origin. Set it explicitly when DSH sits behind
+            # a reverse proxy, e.g. publicOrigin: https://dsh.example.com
+            # publicOrigin: https://dsh.example.com

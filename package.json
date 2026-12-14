@@ -1,0 +1,29 @@
+{
+  "name": "@local/dsh-mcp-oauth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "*",
+    "@deepseek-ai/dsh-credentials": "*",
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "description": "OAuth 2.0 (authorization code + PKCE) for OAuth-protected MCP servers: discovers the auth server, registers a client, signs the user in through the browser, stores the token in the credential store, and refreshes it, so dsh-mcp-client can connect with a bearer token.",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "MCP OAuth",
+    "description": "Sign in to OAuth-protected MCP servers with OAuth 2.0 (authorization code + PKCE): discovers the authorization server, registers a client, opens a browser sign-in, stores and renews the bearer token so the MCP client can connect.",
+    "detail": "docs/DETAIL.md"
+  }
+}
