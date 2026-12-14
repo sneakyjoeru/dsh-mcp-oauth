@@ -25,6 +25,11 @@
 #
 # Sign in by asking the assistant to run the `mcp_oauth` tool with action "signin"
 # for the server name; it returns a browser URL to open.
+#
+# If the authorization server accepts only a loopback redirect URI
+# (http://127.0.0.1:<port> / http://localhost:<port>), the redirect is followed by
+# the browser, so the browser machine's localhost must reach this DSH webserver
+# during sign-in; see README "Loopback-only redirect URIs" for the tunnel recipe.
 - insert:
     - id: mcp-oauth
       name: '@local/dsh-mcp-oauth'
@@ -36,18 +41,15 @@
         servers:
           - name: example
             url: https://mcp.example.com/mcp
-            # Read-only scopes by default; add write scopes only if you want the
-            # assistant to prepare payments / money requests / investment orders.
+            # Request only the scopes the assistant needs; the server may also
+            # offer broader scopes on the consent screen.
             scopes:
-  - read
-  - write
-              - transaction-documents:read
-              - financing:read
-              - insurance:read
-              - split:read
+              - read
+              - write
             # Credential ref the dsh-mcp-client row references for the bearer token.
             tokenRef: MCP_OAUTH_EXAMPLE_TOKEN
             # The OAuth redirect origin. Defaults to the advertised public URL, falling
-            # back to the webserver's own origin. Set it explicitly when DSH sits behind
-            # a reverse proxy, e.g. publicOrigin: https://dsh.example.com
+            # back to the webserver's own origin. For a loopback-only provider leave
+            # this at the loopback origin and tunnel the browser's localhost port to
+            # DSH during sign-in (see README "Loopback-only redirect URIs").
             # publicOrigin: https://dsh.example.com

@@ -591,7 +591,10 @@ function registerTool(ctx, states, config) {
 			};
 			// begin() is async, so a try/catch around the call never sees its rejection;
 			// route it into urlPromise instead of waiting out the 30s timeout.
-			const beginPromise = ctx.authorization.begin({ key: state.recordKey, method: "oauth", signal: exec.signal, interaction });
+			// No turn-scoped signal here: the user opens the browser URL after this tool
+			// call (and the turn) finishes, so the attempt must outlive them; runSignIn
+			// bounds it with attemptTimeoutMs.
+			const beginPromise = ctx.authorization.begin({ key: state.recordKey, method: "oauth", interaction });
 			beginPromise.then(
 				(outcome) => {
 					ctx.logger.info("mcp-oauth: sign-in for %s settled as %s", state.server.name, outcome.status);

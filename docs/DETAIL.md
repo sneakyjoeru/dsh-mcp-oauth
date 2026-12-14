@@ -48,7 +48,7 @@ Ask the assistant to connect the server, or have it call the `mcp_oauth` tool wi
 ## Limits
 
 - **Streamable HTTP only.** Stdio MCP servers have no OAuth callback to catch; this plugin targets HTTP MCP endpoints.
-- **The redirect must be browser-reachable.** Behind a reverse proxy, set `publicOrigin` to the public origin so the OAuth redirect returns to a URL the browser can reach; it defaults to the webserver's own origin.
+- **The redirect must be browser-reachable.** Behind a reverse proxy, set `publicOrigin` to the public origin so the OAuth redirect returns to a URL the browser can reach; it defaults to the webserver's own origin. Some authorization servers accept only a loopback redirect URI (`http://127.0.0.1:<port>` / `http://localhost:<port>`); the redirect is followed by the browser, so the browser machine's localhost must reach the DSH webserver during sign-in. Use an SSH tunnel (`ssh -N -R` from the DSH host to the browser machine, or `ssh -N -L` from the browser machine to the DSH host); see the README section "Loopback-only redirect URIs".
 - **Scopes are whatever you grant.** A connection carries only the scopes approved on the consent screen. A tool that returns `INSUFFICIENT_SCOPE` names the scope it needs; reconnect and approve it.
 - **Refresh depends on a refresh token.** If the authorization server does not issue one, the token is not renewed automatically and you sign in again when it expires.
 - **One sign-in at a time per server.** A second sign-in while one is in flight is refused.
