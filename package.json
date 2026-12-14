@@ -8,7 +8,7 @@
     "@deepseek-ai/dsh-credentials": "*",
     "@deepseek-ai/dsh-tools": "*"
   },
-  "description": "OAuth 2.0 (authorization code + PKCE) for OAuth-protected MCP servers: discovers the auth server, registers a client, signs the user in through the browser, stores the token in the credential store, and refreshes it, so dsh-mcp-client can connect with a bearer token.",
+  "description": "OAuth 2.0 (authorization code + PKCE) for OAuth-protected MCP servers: discovers the auth server, registers a client, signs the user in through the browser, stores the token in the credential store, and refreshes it, so dsh-mcp-client can connect with a bearer token. How to use: configure a server row in cordis.patch.yml, sign in via the mcp_oauth tool (returns a browser URL), and the token auto-refreshes.",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
